@@ -121,11 +121,11 @@ window.DIAGRAMS_DATA = {
       <polygon points="212,126 220,134 212,142 204,134" fill="var(--svg-brown)"/>
       <polygon points="248,124 256,132 248,140 240,132" fill="var(--svg-brown)"/>
       <text x="163" y="108" text-anchor="middle" font-size="10" font-weight="700" fill="var(--svg-brown)">重力下沉堆积于底部/边部 ↓</text>
-      <text x="36" y="176" font-size="11.5" fill="var(--svg-text)">• <strong>时间顺序</strong>：矿石矿物 <strong>先于</strong> 硅酸盐</text>
-      <text x="36" y="196" font-size="11.5" fill="var(--svg-text)">• <strong>结构构造</strong>：<strong>自形晶结构</strong>、浸染/豆状构造</text>
-      <text x="36" y="216" font-size="11.5" fill="var(--svg-text)">• <strong>矿体与蚀变</strong>：渐变过渡、<strong>无明显蚀变</strong></text>
-      <text x="36" y="236" font-size="11.5" fill="var(--svg-text)">• <strong>代表矿种</strong>：Cr、Pt、金刚石（罗布莎/布什维尔德）</text>
-      <text x="36" y="255" font-size="11" fill="var(--svg-brown)">• <strong>M/F 比值</strong>：6.5～15（纯橄岩/斜辉橄榄岩）</text>
+      <text x="36" y="176" font-size="11.5" fill="var(--svg-text)">• <tspan font-weight="700">时间顺序</tspan>：矿石矿物 <tspan font-weight="700">先于</tspan> 硅酸盐</text>
+      <text x="36" y="196" font-size="11.5" fill="var(--svg-text)">• <tspan font-weight="700">结构构造</tspan>：<tspan font-weight="700">自形晶结构</tspan>、浸染/豆状构造</text>
+      <text x="36" y="216" font-size="11.5" fill="var(--svg-text)">• <tspan font-weight="700">矿体与蚀变</tspan>：渐变过渡、<tspan font-weight="700">无明显蚀变</tspan></text>
+      <text x="36" y="236" font-size="11.5" fill="var(--svg-text)">• <tspan font-weight="700">代表矿种</tspan>：Cr、Pt、金刚石（罗布莎/布什维尔德）</text>
+      <text x="36" y="255" font-size="11" fill="var(--svg-brown)">• <tspan font-weight="700">M/F 比值</tspan>：6.5～15（纯橄岩/斜辉橄榄岩）</text>
 
       <!-- 右侧：晚期 -->
       <rect x="332" y="18" width="290" height="248" rx="10" fill="var(--svg-surface)" stroke="var(--svg-blue)" stroke-width="1.6"/>
@@ -142,11 +142,11 @@ window.DIAGRAMS_DATA = {
       <rect x="444" y="108" width="42" height="28" rx="4" fill="var(--svg-bg)" stroke="var(--svg-stroke)"/>
       <rect x="498" y="106" width="46" height="28" rx="4" fill="var(--svg-bg)" stroke="var(--svg-stroke)"/>
       <text x="477" y="161" text-anchor="middle" font-size="10.2" font-weight="700" fill="var(--svg-blue)">标志：海绵陨铁结构（暗色他形矿石包裹浅色自形晶）</text>
-      <text x="350" y="180" font-size="11.5" fill="var(--svg-text)">• <strong>时间顺序</strong>：矿石矿物 <strong>晚于</strong> 硅酸盐</text>
-      <text x="350" y="200" font-size="11.5" fill="var(--svg-text)">• <strong>成矿作用</strong>：重力下沉 + <strong>压滤贯入</strong>裂隙</text>
-      <text x="350" y="220" font-size="11.5" fill="var(--svg-text)">• <strong>矿体与蚀变</strong>：贯入型界线清、可有弱蚀变</text>
-      <text x="350" y="240" font-size="11.5" fill="var(--svg-text)">• <strong>代表矿种</strong>：Fe-Ti-V、P（攀枝花辉长岩体）</text>
-      <text x="350" y="257" font-size="11" fill="var(--svg-blue)">• <strong>M/F 比值</strong>：0～2（辉长岩-斜长岩）</text>
+      <text x="350" y="180" font-size="11.5" fill="var(--svg-text)">• <tspan font-weight="700">时间顺序</tspan>：矿石矿物 <tspan font-weight="700">晚于</tspan> 硅酸盐</text>
+      <text x="350" y="200" font-size="11.5" fill="var(--svg-text)">• <tspan font-weight="700">成矿作用</tspan>：重力下沉 + <tspan font-weight="700">压滤贯入</tspan>裂隙</text>
+      <text x="350" y="220" font-size="11.5" fill="var(--svg-text)">• <tspan font-weight="700">矿体与蚀变</tspan>：贯入型界线清、可有弱蚀变</text>
+      <text x="350" y="240" font-size="11.5" fill="var(--svg-text)">• <tspan font-weight="700">代表矿种</tspan>：Fe-Ti-V、P（攀枝花辉长岩体）</text>
+      <text x="350" y="257" font-size="11" fill="var(--svg-blue)">• <tspan font-weight="700">M/F 比值</tspan>：0～2（辉长岩-斜长岩）</text>
     </svg>`
   },
 
@@ -415,13 +415,13 @@ window.DIAGRAMS_DATA = {
       <!-- 右侧矿化对应表 -->
       <rect x="434" y="46" width="188" height="206" rx="10" fill="var(--svg-surface)" stroke="var(--svg-stroke)"/>
       <text x="528" y="68" text-anchor="middle" font-size="12" font-weight="800" fill="var(--svg-text)">由内向外矿化分带</text>
-      <text x="446" y="94" font-size="10.8" fill="var(--svg-red)"><strong>① 低品位核</strong>（钾化内）：</text>
+      <text x="446" y="94" font-size="10.8" fill="var(--svg-red)"><tspan font-weight="700">① 低品位核</tspan>（钾化内）：</text>
       <text x="456" y="110" font-size="10" fill="var(--svg-muted)">辉钼矿 ± 黄铜矿</text>
-      <text x="446" y="134" font-size="10.8" fill="var(--svg-brown)"><strong>② 主矿壳</strong>（钾外~绢英内）：</text>
+      <text x="446" y="134" font-size="10.8" fill="var(--svg-brown)"><tspan font-weight="700">② 主矿壳</tspan>（钾外~绢英内）：</text>
       <text x="456" y="150" font-size="10" fill="var(--svg-muted)">辉钼矿+黄铜矿+斑铜矿</text>
-      <text x="446" y="174" font-size="10.8" fill="var(--svg-purple)"><strong>③ 黄铁矿壳</strong>（绢英~泥化）：</text>
+      <text x="446" y="174" font-size="10.8" fill="var(--svg-purple)"><tspan font-weight="700">③ 黄铁矿壳</tspan>（绢英~泥化）：</text>
       <text x="456" y="190" font-size="10" fill="var(--svg-muted)">黄铁矿 + 黄铜矿</text>
-      <text x="446" y="214" font-size="10.8" fill="var(--svg-green)"><strong>④ 低黄铁矿壳</strong>（青磐外）：</text>
+      <text x="446" y="214" font-size="10.8" fill="var(--svg-green)"><tspan font-weight="700">④ 低黄铁矿壳</tspan>（青磐外）：</text>
       <text x="456" y="230" font-size="10" fill="var(--svg-muted)">Pb-Zn、Au-Ag、硫砷铜矿</text>
     </svg>`
   },
@@ -542,7 +542,7 @@ window.DIAGRAMS_DATA = {
       <text x="320" y="89" text-anchor="middle" font-size="9.5" fill="var(--svg-text)">角砾/溶蚀孔洞充填交代</text>
       <path d="M242,118 L398,118" stroke="var(--svg-green)" stroke-width="3" stroke-dasharray="6,4"/>
       <text x="320" y="138" text-anchor="middle" font-size="10" fill="var(--svg-muted)">盆地热卤水长距离侧向运移 →</text>
-      <text x="320" y="158" text-anchor="middle" font-size="10.2" fill="var(--svg-text)">岩浆：<strong>与岩浆活动无关</strong></text>
+      <text x="320" y="158" text-anchor="middle" font-size="10.2" fill="var(--svg-text)">岩浆：<tspan font-weight="700">与岩浆活动无关</tspan></text>
       <text x="320" y="176" text-anchor="middle" font-size="10.2" fill="var(--svg-text)">特点：品位低、规模大、埋浅</text>
       <text x="320" y="194" text-anchor="middle" font-size="10.2" fill="var(--svg-muted)">时间：后生（成岩后）</text>
       <text x="320" y="214" text-anchor="middle" font-size="10" font-weight="700" fill="var(--svg-green)">低温高盐油田卤水</text>
@@ -690,7 +690,7 @@ window.DIAGRAMS_DATA = {
       <text x="515" y="170" text-anchor="middle" font-size="9.8" fill="var(--svg-text)">我国鞍本/弓长岭（具特征）</text>
 
       <rect x="20" y="200" width="600" height="32" rx="6" fill="var(--svg-surface)" stroke="var(--svg-stroke)"/>
-      <text x="320" y="220" text-anchor="middle" font-size="10.8" fill="var(--svg-text)"><strong>本质：</strong>前寒武纪受区域变质作用改造的沉积铁建造，属典型<strong>受变质矿床</strong>（工业用途仍为铁矿）</text>
+      <text x="320" y="220" text-anchor="middle" font-size="10.8" fill="var(--svg-text)"><tspan font-weight="700">本质：</tspan>前寒武纪受区域变质作用改造的沉积铁建造，属典型<tspan font-weight="700">受变质矿床</tspan>（工业用途仍为铁矿）</text>
     </svg>`
   },
 
@@ -839,7 +839,7 @@ window.DIAGRAMS_DATA = {
       <rect x="44" y="60" width="238" height="46" rx="6" fill="var(--svg-slate-soft)"/>
       <line x1="64" y1="100" x2="262" y2="66" stroke="var(--svg-amber)" stroke-width="7"/>
       <text x="163" y="128" text-anchor="middle" font-size="11" fill="var(--svg-text)">容矿：次级张性/张扭性裂隙</text>
-      <text x="163" y="148" text-anchor="middle" font-size="11" fill="var(--svg-text)">方式：以<strong>充填作用</strong>为主，界线清楚</text>
+      <text x="163" y="148" text-anchor="middle" font-size="11" fill="var(--svg-text)">方式：以<tspan font-weight="700">充填作用</tspan>为主，界线清楚</text>
       <text x="163" y="168" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--svg-brown)">特点：脉幅较窄、品位较富、石英大脉</text>
 
       <!-- 焦家型 -->
@@ -850,7 +850,7 @@ window.DIAGRAMS_DATA = {
       <circle cx="410" cy="92" r="2.5" fill="var(--svg-red)"/><circle cx="445" cy="87" r="2.5" fill="var(--svg-red)"/>
       <circle cx="485" cy="84" r="2.5" fill="var(--svg-red)"/><circle cx="530" cy="80" r="2.5" fill="var(--svg-red)"/>
       <text x="477" y="128" text-anchor="middle" font-size="11" fill="var(--svg-text)">容矿：主干断裂压扭性破碎带</text>
-      <text x="477" y="148" text-anchor="middle" font-size="11" fill="var(--svg-text)">方式：以<strong>交代作用</strong>为主（黄铁绢英岩化）</text>
+      <text x="477" y="148" text-anchor="middle" font-size="11" fill="var(--svg-text)">方式：以<tspan font-weight="700">交代作用</tspan>为主（黄铁绢英岩化）</text>
       <text x="477" y="168" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--svg-blue)">特点：矿体厚大、规模巨大、渐变过渡</text>
     </svg>`
   },
@@ -930,20 +930,20 @@ window.DIAGRAMS_DATA = {
       <text x="112" y="52" text-anchor="middle" font-size="14" font-weight="800" fill="var(--svg-blue)">成矿系列</text>
       <text x="112" y="72" text-anchor="middle" font-size="10.2" fill="var(--svg-muted)">程裕淇 / 陈毓川（1979）</text>
       <text x="112" y="98" text-anchor="middle" font-size="10.8" fill="var(--svg-text)">一定地质作用在四维时空中</text>
-      <text x="112" y="116" text-anchor="middle" font-size="10.8" fill="var(--svg-text)">形成<strong>有成因联系的一组矿床</strong></text>
+      <text x="112" y="116" text-anchor="middle" font-size="10.8" fill="var(--svg-text)">形成<tspan font-weight="700">有成因联系的一组矿床</tspan></text>
       <text x="112" y="140" text-anchor="middle" font-size="9.8" fill="var(--svg-blue)">例：斑岩-矽卡岩-脉型组合</text>
 
       <rect x="226" y="24" width="188" height="136" rx="10" fill="var(--svg-amber-soft)" stroke="var(--svg-amber)" stroke-width="1.6"/>
       <text x="320" y="52" text-anchor="middle" font-size="14" font-weight="800" fill="var(--svg-brown)">成矿系统</text>
       <text x="320" y="72" text-anchor="middle" font-size="10.2" fill="var(--svg-muted)">翟裕生（1999）</text>
-      <text x="320" y="98" text-anchor="middle" font-size="10.8" fill="var(--svg-text)">从<strong>源—运—储—变—保</strong></text>
+      <text x="320" y="98" text-anchor="middle" font-size="10.8" fill="var(--svg-text)">从<tspan font-weight="700">源—运—储—变—保</tspan></text>
       <text x="320" y="116" text-anchor="middle" font-size="10.8" fill="var(--svg-text)">看地质过程与成矿要素耦合</text>
       <text x="320" y="140" text-anchor="middle" font-size="9.8" fill="var(--svg-brown)">强调动态演化与复杂性整体</text>
 
       <rect x="434" y="24" width="188" height="136" rx="10" fill="var(--svg-green-soft)" stroke="var(--svg-green)" stroke-width="1.6"/>
       <text x="528" y="52" text-anchor="middle" font-size="14" font-weight="800" fill="var(--svg-green)">成矿模式</text>
       <text x="528" y="72" text-anchor="middle" font-size="10.2" fill="var(--svg-muted)">Cox &amp; Singer / 陈毓川</text>
-      <text x="528" y="98" text-anchor="middle" font-size="10.8" fill="var(--svg-text)">高度概括的<strong>定性-定量图示</strong></text>
+      <text x="528" y="98" text-anchor="middle" font-size="10.8" fill="var(--svg-text)">高度概括的<tspan font-weight="700">定性-定量图示</tspan></text>
       <text x="528" y="116" text-anchor="middle" font-size="10.8" fill="var(--svg-text)">指导类比找矿（存在局限性）</text>
       <text x="528" y="140" text-anchor="middle" font-size="9.8" fill="var(--svg-green)">例：五层楼、斑岩铜矿模式</text>
     </svg>`

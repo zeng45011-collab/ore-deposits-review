@@ -1223,6 +1223,15 @@
     });
     document.getElementById('closeSidebarBtn').addEventListener('click', closeMobileDrawer);
     document.getElementById('sidebarOverlay').addEventListener('click', closeMobileDrawer);
+    let lastIsMobile = window.innerWidth <= 860;
+    window.addEventListener('resize', () => {
+      const isMobile = window.innerWidth <= 860;
+      if (isMobile !== lastIsMobile) {
+        shell.classList.remove('mobile-menu-open');
+        if (isMobile) shell.classList.remove('sidebar-collapsed');
+        lastIsMobile = isMobile;
+      }
+    }, { passive: true });
 
     document.getElementById('themeToggleBtn').addEventListener('click', () => applyTheme(state.theme === 'dark' ? 'light' : 'dark'));
     document.getElementById('openSearchBtn').addEventListener('click', openSearch);
