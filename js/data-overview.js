@@ -16,7 +16,7 @@ window.OVERVIEW_DATA = {
     { name: '填空题', count: '15 空格', unit: '1 分/空', total: 15, chapters: 'Ch1–Ch11 全覆盖', tip: '专攻温度/深度区间、蚀变带顺序、标志矿物、典型矿床代表地、分类名称。', hot: false },
     { name: '判断题', count: '15 小题', unit: '1 分/题', total: 15, chapters: '各论（Ch4–9）+ Ch10 区域成矿', tip: '警惕绝对化表述与概念偷换（如脉石≠夹石、早/晚期岩浆结构写反、接触变质≠接触交代）。', hot: false },
     { name: '简答题', count: '4 小题', unit: '5 分/题', total: 20, chapters: 'Ch1–Ch11 全覆盖（重红字题）', tip: '分点作答（①②③④⑤），每点先写核心关键词再补一句解释，方便老师踩点给分。', hot: false },
-    { name: '论述题（3 选 2）', count: '3 选 2', unit: '15 分/题', total: 30, chapters: '各论（Ch4–9）+ Ch10 区域成矿', tip: '占 30% 大头！多考成矿模式、对比分析、某矿种多成因类型（铁/金/铜/钨）与找矿指导。', hot: true }
+    { name: '论述题', count: '3 选 2', unit: '15 分/题', total: 30, chapters: '各论（Ch4–9）+ Ch10 区域成矿', tip: '占 30% 大头！多考成矿模式、对比分析、某矿种多成因类型（铁/金/铜/钨）与找矿指导。', hot: true }
   ],
 
   chapterWeights: [
@@ -33,9 +33,12 @@ window.OVERVIEW_DATA = {
     { id: 'ch11', num: '11', title: '综合研究与评价', part: '综合', theory: 2, lab: 0, total: 2, level: 'base', types: ['名解', '填空', '简答'], note: '传统/新思维方法、矿床变化与保存四级结果。' }
   ],
 
-  // 复习总结 Slides 18-36 中全部标红（#FF0000）高频重点一键跳转
+  // 复习总结 Slides 18-36 中全部标红（#FF0000）高频重点一键跳转（与各章 hot:true 考点卡 1:1 严格对应，共 23 项）
   hotChecklist: [
-    { ch: 'ch2', target: 'ch2-c1', text: '矿石、矿石矿物与脉石矿物、夹石与脉石、共生/伴生、结构/构造、品位/边界与最低工业品位、储量、品级' },
+    { ch: 'ch2', target: 'ch2-c1', text: '矿石、矿石矿物与脉石矿物、夹石与脉石' },
+    { ch: 'ch2', target: 'ch2-c2', text: '共生组分与伴生组分（含益/害伴生）' },
+    { ch: 'ch2', target: 'ch2-c3', text: '矿石结构与矿石构造' },
+    { ch: 'ch2', target: 'ch2-c4', text: '矿石品位、边界品位、最低工业品位、储量与品级' },
     { ch: 'ch3', target: 'ch3-c2', text: '浓度克拉克值、内生/外生/变质成矿作用、含矿熔浆分异结晶、充填与交代概念' },
     { ch: 'ch3', target: 'ch3-c3', text: '成矿流体来源（岩浆水/变质水/大气降水/建造水/海水）及引起成矿元素沉淀的因素' },
     { ch: 'ch4', target: 'ch4-c1', text: '岩浆矿床的基本特征有哪些？' },
@@ -53,7 +56,8 @@ window.OVERVIEW_DATA = {
     { ch: 'ch8', target: 'ch8-c3', text: '胶体化学沉积矿床的形成条件（及沉积铁矿四相分带）' },
     { ch: 'ch9', target: 'ch9-c4', text: 'BIF（沉积变质铁矿床）的特征与分类（阿尔戈马型 vs 苏必利尔型）' },
     { ch: 'ch10', target: 'ch10-c1', text: '控矿构造条件特征 + 控矿岩浆岩条件分析方面' },
-    { ch: 'ch10', target: 'ch10-c2', text: '成矿系列、成矿系统和成矿模式 + 板块构造与成矿作用' }
+    { ch: 'ch10', target: 'ch10-c2', text: '成矿系列、成矿系统和成矿模式（含时空规律）' },
+    { ch: 'ch10', target: 'ch10-c3', text: '板块构造与成矿作用对应规律（Slide 17）' }
   ],
 
   mustKnowGroups: [
@@ -107,7 +111,7 @@ window.OVERVIEW_DATA = {
       label: '考前 1 天极限急救',
       desc: '只剩最后一天，用最短时间保住及格线并冲刺高分踩点。',
       steps: [
-        { day: '上午 (3h)', title: '速通标红清单 + 易混淆 12 组', text: '直接点「备考总览」里的 19 条老师标红重点逐条过，死磕 12 组易混淆点（防判断题和名解失分）。', hot: true },
+        { day: '上午 (3h)', title: '速通标红清单 + 易混淆 12 组', text: '直接点「备考总览」里的 23 条老师标红重点逐条过，死磕 12 组易混淆点（防判断题和名解失分）。', hot: true },
         { day: '下午 (3h)', title: '横向大表 + 四大矿种模板', text: '只看「矿床专题与大表」：用 1 张 18 行大表串联全书，背诵铁、金、铜、钨 4 篇 15 分论述答题骨架。', hot: true },
         { day: '晚上 (2h)', title: '模拟卷 A 判断/填空 + 翻卡急救', text: '速刷 A/B 卷共 30 道判断题 + 30 个填空空位，睡前把 25 张高危名解翻卡过一遍。', hot: false }
       ]

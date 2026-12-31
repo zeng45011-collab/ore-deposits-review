@@ -150,15 +150,79 @@
     });
   }
 
+  // ---------------------- Hash History 路由 ----------------------
+  const VALID_TOPIC_TABS = new Set(['table', 'minerals', 'compare']);
+
+  function buildHash(route, opts = {}) {
+    if (route === 'chapter') {
+      const ch = opts.chapter || state.activeChapter || 'ch6';
+      return opts.scrollId ? `#/chapter/${ch}/${opts.scrollId}` : `#/chapter/${ch}`;
+    }
+    if (route === 'topics') {
+      const sub = opts.topicSubTab || state.topicSubTab || 'table';
+      return sub === 'table' ? '#/topics' : `#/topics/${sub}`;
+    }
+    if (route === 'mock-exam') {
+      const mode = opts.examMode || state.examMode || 'exam-a';
+      return mode === 'exam-a' ? '#/mock-exam' : `#/mock-exam/${mode}`;
+    }
+    if (route === 'flashcards') return '#/flashcards';
+    return '#/overview';
+  }
+
+  function parseHash(rawHash) {
+    const cleaned = String(rawHash || '').replace(/^#\/?/, '').trim();
+    if (!cleaned || cleaned === 'overview') {
+      return { route: 'overview' };
+    }
+    const parts = cleaned.split('/').filter(Boolean);
+    const head = parts[0];
+    if (head === 'chapter') {
+      const ch = parts[1] && CHAPTER_MAP[parts[1]] ? parts[1] : 'ch6';
+      return { route: 'chapter', chapter: ch, scrollId: parts[2] || null };
+    }
+    if (head === 'topics') {
+      const sub = parts[1] && VALID_TOPIC_TABS.has(parts[1]) ? parts[1] : 'table';
+      return { route: 'topics', topicSubTab: sub };
+    }
+    if (head === 'flashcards') {
+      return { route: 'flashcards' };
+    }
+    if (head === 'mock-exam') {
+      const validExam = parts[1] === 'wrong' || MOCK_EXAMS.some(e => e.id === parts[1]);
+      return { route: 'mock-exam', examMode: validExam ? parts[1] : 'exam-a' };
+    }
+    return { route: 'overview' };
+  }
+
+  function syncHash(nextHash, replace = false) {
+    if (window.location.hash === nextHash) return;
+    if (replace && typeof history !== 'undefined' && history.replaceState) {
+      history.replaceState(null, '', nextHash);
+    } else {
+      window.location.hash = nextHash;
+    }
+  }
+
   // ---------------------- 导航 ----------------------
   function go(route, opts = {}) {
     state.route = route;
-    if (opts.chapter) {
+    if (opts.chapter && CHAPTER_MAP[opts.chapter]) {
       state.activeChapter = opts.chapter;
       state.chSubFilter = 'all';
     }
     if (opts.examMode) state.examMode = opts.examMode;
-    if (opts.topicSubTab) state.topicSubTab = opts.topicSubTab;
+    if (opts.topicSubTab && VALID_TOPIC_TABS.has(opts.topicSubTab)) state.topicSubTab = opts.topicSubTab;
+
+    if (!opts.fromHash) {
+      syncHash(buildHash(route, {
+        chapter: state.activeChapter,
+        scrollId: opts.scrollId || null,
+        topicSubTab: state.topicSubTab,
+        examMode: state.examMode
+      }), Boolean(opts.replace));
+    }
+
     closeMobileDrawer();
     syncNavHighlight();
     render();
@@ -285,8 +349,8 @@
 
       <section class="section-card">
         <div class="section-head">
-          <h2 class="section-title">四、老师复习总结标红重点清单（19 项一键直达）</h2>
-          <span class="section-sub">全部提取自 20 第十一章 2复习总结.pptx Slides 18–36 红字</span>
+          <h2 class="section-title">四、老师复习总结标红重点清单（${OVERVIEW.hotChecklist.length} 项一键直达）</h2>
+          <span class="section-sub">与各章标红重点卡片 1:1 严格对应 · 提取自 20 第十一章 2复习总结.pptx</span>
         </div>
         <div class="hot-jump-grid">
           ${OVERVIEW.hotChecklist.map(h => `
@@ -401,7 +465,7 @@
                   <div class="concept-badges">
                     <span class="pill pill-gray">${esc(c.sub)}</span>
                     ${c.hot ? '<span class="pill pill-hot">★ 老师标红重点</span>' : ''}
-                    ${(c.tags || []).map(t => `<span class="pill pill-blue">${esc(t)}</span>`).join('')}
+                    ${(c.tags || []).filter(t => !(c.hot && t === '老师标红')).map(t => `<span class="pill pill-blue">${esc(t)}</span>`).join('')}
                   </div>
                   <h3 class="concept-title">${esc(c.title)}</h3>
                 </div>
@@ -493,7 +557,10 @@
               </tbody>
             </table>
           </div>
-          <div style="font-size:11.5px;color:var(--text-muted);margin-top:8px;">当前显示 ${filtered.length} / ${TOPICS.megaTable.length} 类矿床；表内个别补充示例已标明【补充】。</div>
+          <div style="font-size:11.5px;color:var(--text-muted);margin-top:8px;line-height:1.6;">
+            当前显示 ${filtered.length} / ${TOPICS.megaTable.length} 类矿床；表内个别补充示例已标明【补充】。<br>
+            *注：经核对原课件，第6章浅成低温（紫金山）与第8章沉积铁矿（宣龙式）在老师 PPT 原稿中均写作“实验十”，第9章弓长岭写作“实验十一”，实际实验序号请以实验指导书为准。
+          </div>
         </div>
       ` : ''}
 
@@ -973,7 +1040,11 @@
 
     // 专题
     main.querySelectorAll('[data-topic-tab]').forEach(el => {
-      el.addEventListener('click', () => { state.topicSubTab = el.dataset.topicTab; render(); });
+      el.addEventListener('click', () => {
+        state.topicSubTab = el.dataset.topicTab;
+        syncHash(buildHash('topics', { topicSubTab: state.topicSubTab }));
+        render();
+      });
     });
     main.querySelectorAll('[data-topic-cat]').forEach(el => {
       el.addEventListener('click', () => { state.topicCat = el.dataset.topicCat; render(); });
@@ -1041,7 +1112,11 @@
 
     // 模拟考
     main.querySelectorAll('[data-exam-mode]').forEach(el => {
-      el.addEventListener('click', () => { state.examMode = el.dataset.examMode; render(); });
+      el.addEventListener('click', () => {
+        state.examMode = el.dataset.examMode;
+        syncHash(buildHash('mock-exam', { examMode: state.examMode }));
+        render();
+      });
     });
     main.querySelectorAll('[data-remove-wrong]').forEach(el => {
       el.addEventListener('click', () => { removeWrong(el.dataset.removeWrong); render(); });
@@ -1260,7 +1335,21 @@
       if (fill) fill.style.width = pct + '%';
     }, { passive: true });
 
-    render();
+    window.addEventListener('hashchange', () => {
+      const parsed = parseHash(window.location.hash);
+      go(parsed.route, Object.assign({}, parsed, { fromHash: true }));
+    });
+
+    // 启动时优先解析 URL hash（支持深链分享、刷新恢复与浏览器返回）
+    const rawHash = window.location.hash;
+    if (rawHash && rawHash !== '#') {
+      const parsed = parseHash(rawHash);
+      go(parsed.route, Object.assign({}, parsed, { fromHash: true }));
+    } else {
+      syncHash('#/overview', true);
+      syncNavHighlight();
+      render();
+    }
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);

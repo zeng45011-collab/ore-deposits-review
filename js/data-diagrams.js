@@ -430,50 +430,62 @@ window.DIAGRAMS_DATA = {
     title: '石英脉型黑钨矿床“五层楼”垂向分带模式（赣南）',
     source: '据复习总结 Slide 12 & 第6章-4 P16–P17（作业五必考）绘制',
     caption: '自上而下五层：微脉带（线脉带，<1cm，找矿标志）→ 细脉带（1~5cm）→ 中脉带（5~10cm）→ 大脉带（>50cm，最富）→ 稀疏大脉/尖灭带（进花岗岩）。',
-    svg: `<svg viewBox="0 0 640 286" xmlns="http://www.w3.org/2000/svg" font-family="var(--font-sans)">
-      <rect width="640" height="286" rx="8" fill="var(--svg-bg)"/>
+    svg: `<svg viewBox="0 0 640 318" xmlns="http://www.w3.org/2000/svg" font-family="var(--font-sans)">
+      <rect width="640" height="318" rx="8" fill="var(--svg-bg)"/>
       <!-- 围岩（变质砂岩/板岩） -->
-      <rect x="20" y="20" width="270" height="196" fill="var(--svg-slate-soft)" stroke="var(--svg-stroke-strong)"/>
+      <rect x="16" y="18" width="224" height="224" fill="var(--svg-slate-soft)" stroke="var(--svg-stroke-strong)"/>
       <!-- 下部花岗岩 -->
-      <path d="M20,216 Q155,190 290,216 L290,268 L20,268 Z" fill="var(--svg-red-soft)" stroke="var(--svg-red)"/>
-      <text x="155" y="256" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--svg-red)">隐伏花岗岩体（+ + + 云英岩帽）</text>
+      <path d="M16,242 Q128,214 240,242 L240,300 L16,300 Z" fill="var(--svg-red-soft)" stroke="var(--svg-red)"/>
+      <text x="128" y="276" text-anchor="middle" font-size="11" font-weight="700" fill="var(--svg-red)">隐伏花岗岩体</text>
+      <text x="128" y="292" text-anchor="middle" font-size="9.5" fill="var(--svg-muted)">(+ + + 云英岩帽)</text>
       <!-- 五层脉形 -->
       <!-- I 微脉 -->
       <g stroke="var(--svg-text)" stroke-width="1">
-        <line x1="80" y1="24" x2="78" y2="56"/><line x1="100" y1="22" x2="100" y2="56"/><line x1="122" y1="25" x2="120" y2="56"/>
-        <line x1="142" y1="22" x2="144" y2="56"/><line x1="164" y1="24" x2="162" y2="56"/><line x1="186" y1="22" x2="188" y2="56"/>
-        <line x1="208" y1="25" x2="206" y2="56"/><line x1="228" y1="23" x2="230" y2="56"/>
+        <line x1="48" y1="22" x2="46" y2="62"/><line x1="70" y1="20" x2="70" y2="62"/><line x1="92" y1="23" x2="90" y2="62"/>
+        <line x1="114" y1="20" x2="116" y2="62"/><line x1="138" y1="22" x2="136" y2="62"/><line x1="160" y1="20" x2="162" y2="62"/>
+        <line x1="184" y1="23" x2="182" y2="62"/><line x1="206" y1="21" x2="208" y2="62"/>
       </g>
       <!-- II 细脉 -->
       <g stroke="var(--svg-blue)" stroke-width="2">
-        <line x1="84" y1="56" x2="88" y2="96"/><line x1="115" y1="56" x2="115" y2="96"/><line x1="145" y1="56" x2="143" y2="96"/>
-        <line x1="175" y1="56" x2="177" y2="96"/><line x1="205" y1="56" x2="202" y2="96"/><line x1="228" y1="56" x2="224" y2="96"/>
+        <line x1="54" y1="62" x2="58" y2="108"/><line x1="86" y1="62" x2="86" y2="108"/><line x1="118" y1="62" x2="116" y2="108"/>
+        <line x1="148" y1="62" x2="150" y2="108"/><line x1="178" y1="62" x2="176" y2="108"/><line x1="204" y1="62" x2="200" y2="108"/>
       </g>
       <!-- III 中脉 -->
       <g stroke="var(--svg-amber)" stroke-width="4.2">
-        <line x1="94" y1="96" x2="98" y2="140"/><line x1="144" y1="96" x2="144" y2="140"/><line x1="196" y1="96" x2="192" y2="140"/>
+        <line x1="68" y1="108" x2="72" y2="156"/><line x1="128" y1="108" x2="128" y2="156"/><line x1="186" y1="108" x2="182" y2="156"/>
       </g>
       <!-- IV 大脉 -->
       <g stroke="var(--svg-red)" stroke-width="8.5">
-        <line x1="112" y1="140" x2="116" y2="192"/><line x1="186" y1="140" x2="182" y2="192"/>
+        <line x1="92" y1="156" x2="96" y2="206"/><line x1="166" y1="156" x2="162" y2="206"/>
       </g>
       <!-- V 稀疏尖灭 -->
-      <polygon points="112,192 120,192 117,232" fill="var(--svg-red)"/>
-      <polygon points="178,192 186,192 181,228" fill="var(--svg-red)"/>
+      <polygon points="92,206 100,206 97,248" fill="var(--svg-red)"/>
+      <polygon points="162,206 170,206 165,246" fill="var(--svg-red)"/>
 
-      <!-- 水平分隔虚线与右侧说明 -->
-      <line x1="290" y1="56" x2="620" y2="56" stroke="var(--svg-stroke)" stroke-dasharray="4,3"/>
-      <line x1="290" y1="96" x2="620" y2="96" stroke="var(--svg-stroke)" stroke-dasharray="4,3"/>
-      <line x1="290" y1="140" x2="620" y2="140" stroke="var(--svg-stroke)" stroke-dasharray="4,3"/>
-      <line x1="290" y1="192" x2="620" y2="192" stroke="var(--svg-stroke)" stroke-dasharray="4,3"/>
+      <!-- 水平分隔虚线与右侧两行说明（留足右边距） -->
+      <line x1="240" y1="62" x2="624" y2="62" stroke="var(--svg-stroke)" stroke-dasharray="4,3"/>
+      <line x1="240" y1="108" x2="624" y2="108" stroke="var(--svg-stroke)" stroke-dasharray="4,3"/>
+      <line x1="240" y1="156" x2="624" y2="156" stroke="var(--svg-stroke)" stroke-dasharray="4,3"/>
+      <line x1="240" y1="206" x2="624" y2="206" stroke="var(--svg-stroke)" stroke-dasharray="4,3"/>
 
-      <text x="304" y="42" font-size="11.5" font-weight="700" fill="var(--svg-text)">Ⅰ 微脉带（线脉带）<tspan font-weight="400" fill="var(--svg-muted)">：&lt;1cm，无工业价值，深部找矿标志</tspan></text>
-      <text x="304" y="80" font-size="11.5" font-weight="700" fill="var(--svg-blue)">Ⅱ 细脉带<tspan font-weight="400" fill="var(--svg-muted)">：1~5cm（少数10cm），具一定工业价值</tspan></text>
-      <text x="304" y="122" font-size="11.5" font-weight="700" fill="var(--svg-brown)">Ⅲ 中脉带<tspan font-weight="400" fill="var(--svg-muted)">：5~10cm（个别50cm），平行排列，重要价值</tspan></text>
-      <text x="304" y="170" font-size="12" font-weight="800" fill="var(--svg-red)">Ⅳ 大脉带<tspan font-weight="400" fill="var(--svg-text)">：&gt;50cm（可超1m），最有工业价值矿体</tspan></text>
-      <text x="304" y="218" font-size="11.5" font-weight="700" fill="var(--svg-purple)">Ⅴ 稀疏大脉带（尖灭带）<tspan font-weight="400" fill="var(--svg-muted)">：进入花岗岩，变稀变窄尖灭</tspan></text>
-      <rect x="304" y="232" width="310" height="32" rx="6" fill="var(--svg-amber-soft)" stroke="var(--svg-amber)"/>
-      <text x="459" y="252" text-anchor="middle" font-size="10.8" font-weight="700" fill="var(--svg-brown)">找矿应用：地表见微脉/细脉 → 向深部钻探追大脉 + “地下室”花岗岩</text>
+      <text x="252" y="37" font-size="12" font-weight="700" fill="var(--svg-text)">Ⅰ 微脉带（线脉带） · &lt; 1 cm</text>
+      <text x="266" y="54" font-size="10.8" fill="var(--svg-muted)">无工业价值，重要的深部找矿标志</text>
+
+      <text x="252" y="81" font-size="12" font-weight="700" fill="var(--svg-blue)">Ⅱ 细脉带 · 1~5 cm（少数 10 cm）</text>
+      <text x="266" y="99" font-size="10.8" fill="var(--svg-muted)">具一定工业价值，向下渐变加宽</text>
+
+      <text x="252" y="128" font-size="12" font-weight="700" fill="var(--svg-brown)">Ⅲ 中脉带 · 5~10 cm（个别 50 cm）</text>
+      <text x="266" y="146" font-size="10.8" fill="var(--svg-muted)">平行排列，具重要工业开采价值</text>
+
+      <text x="252" y="177" font-size="12.5" font-weight="800" fill="var(--svg-red)">Ⅳ 大脉带 · &gt; 50 cm（可超 1 m）</text>
+      <text x="266" y="196" font-size="10.8" fill="var(--svg-text)">矿床主力矿体，最具工业开采价值</text>
+
+      <text x="252" y="226" font-size="12" font-weight="700" fill="var(--svg-purple)">Ⅴ 稀疏大脉带（尖灭带）</text>
+      <text x="266" y="244" font-size="10.8" fill="var(--svg-muted)">进入花岗岩体，脉幅变稀变窄直至尖灭</text>
+
+      <rect x="252" y="256" width="372" height="44" rx="7" fill="var(--svg-amber-soft)" stroke="var(--svg-amber)"/>
+      <text x="438" y="274" text-anchor="middle" font-size="11" font-weight="700" fill="var(--svg-brown)">找矿应用：地表见微脉 / 细脉带</text>
+      <text x="438" y="291" text-anchor="middle" font-size="10.6" fill="var(--svg-brown)">→ 向深部钻探追大脉 + 岩体顶部“地下室”云英岩</text>
     </svg>`
   },
 
