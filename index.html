@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>《矿床学》期末复习工作台 · 以复习总结为纲</title>
+  <meta name="description" content="矿床学期末复习静态网站：严格以老师复习总结为纲，大白话与标准表述对照、图示与概念并排、重点矿床横向对比大表、速记翻卡与两套100分全真模拟考。" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%231E3A5F'/><text x='32' y='44' font-size='36' font-weight='700' text-anchor='middle' fill='white'>矿</text></svg>" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- 顶部极细阅读进度条 -->
+  <div class="reading-progress-track" aria-hidden="true">
+    <div class="reading-progress-fill" id="readingProgressFill"></div>
+  </div>
+
+  <!-- 移动端抽屉遮罩 -->
+  <div class="sidebar-overlay" id="sidebarOverlay" aria-hidden="true"></div>
+
+  <div class="app-shell" id="appShell">
+    <!-- 左侧固定导航栏（移动端滑出抽屉） -->
+    <aside class="sidebar" id="sidebar" aria-label="课程导航">
+      <div class="sidebar-header">
+        <div class="brand-row">
+          <div class="brand-mark">矿</div>
+          <div class="brand-text">
+            <div class="brand-title">矿床学 · 期末工作台</div>
+            <div class="brand-subtitle">以复习总结为纲 · 图文并排速通</div>
+          </div>
+          <button class="icon-btn mobile-close-btn" id="closeSidebarBtn" type="button" aria-label="关闭菜单">✕</button>
+        </div>
+        <button class="search-trigger" id="openSearchBtn" type="button" title="全局快捷检索 (Ctrl+K)">
+          <span>🔍 搜考点 / 矿床 / 试题</span>
+          <span class="kbd-badge">Ctrl K</span>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav" id="sidebarNav">
+        <div class="nav-group-label">备考核心</div>
+        <button class="nav-item active" data-route="overview" type="button">
+          <span class="nav-ico">◎</span>
+          <span>备考方向总览</span>
+          <span class="nav-item-meta">纲要</span>
+        </button>
+        <button class="nav-item" data-route="topics" type="button">
+          <span class="nav-ico">▤</span>
+          <span>矿床专题与大表</span>
+          <span class="nav-item-meta">18类·4矿种</span>
+        </button>
+        <button class="nav-item" data-route="flashcards" type="button">
+          <span class="nav-ico">◫</span>
+          <span>速记翻卡自测</span>
+          <span class="nav-item-meta" id="navFlashMeta">66卡</span>
+        </button>
+        <button class="nav-item" data-route="mock-exam" type="button">
+          <span class="nav-ico">✎</span>
+          <span>模拟考试与错题</span>
+          <span class="nav-item-meta" id="navWrongMeta">2套卷</span>
+        </button>
+
+        <div class="nav-group-label">总论（名解 · 填空 · 简答）</div>
+        <button class="nav-item" data-route="chapter" data-chapter="ch1" type="button">
+          <span class="nav-num">01</span>
+          <span>绪论与矿产资源</span>
+          <span class="nav-item-meta">2学时</span>
+        </button>
+        <button class="nav-item" data-route="chapter" data-chapter="ch2" type="button">
+          <span class="nav-num">02</span>
+          <span>矿床基本概念</span>
+          <span class="nav-item-meta">2+2</span>
+        </button>
+        <button class="nav-item" data-route="chapter" data-chapter="ch3" type="button">
+          <span class="nav-num">03</span>
+          <span>成矿作用总论</span>
+          <span class="nav-item-meta">2学时</span>
+        </button>
+
+        <div class="nav-group-label">各论（主力：填 · 判 · 简 · 论）</div>
+        <button class="nav-item" data-route="chapter" data-chapter="ch4" type="button">
+          <span class="nav-num">04</span>
+          <span>岩浆矿床</span>
+          <span class="nav-item-meta hot-meta">★8+4</span>
+        </button>
+        <button class="nav-item" data-route="chapter" data-chapter="ch5" type="button">
+          <span class="nav-num">05</span>
+          <span>伟晶岩矿床</span>
+          <span class="nav-item-meta">2+2</span>
+        </button>
+        <button class="nav-item" data-route="chapter" data-chapter="ch6" type="button">
+          <span class="nav-num">06</span>
+          <span>热液矿床</span>
+          <span class="nav-item-meta hot-meta">★★12+10</span>
+        </button>
+        <button class="nav-item" data-route="chapter" data-chapter="ch7" type="button">
+          <span class="nav-num">07</span>
+          <span>风化矿床</span>
+          <span class="nav-item-meta">2学时</span>
+        </button>
+        <button class="nav-item" data-route="chapter" data-chapter="ch8" type="button">
+          <span class="nav-num">08</span>
+          <span>沉积矿床</span>
+          <span class="nav-item-meta">2+2</span>
+        </button>
+        <button class="nav-item" data-route="chapter" data-chapter="ch9" type="button">
+          <span class="nav-num">09</span>
+          <span>变质矿床</span>
+          <span class="nav-item-meta">2+2</span>
+        </button>
+
+        <div class="nav-group-label">综合（全题型覆盖）</div>
+        <button class="nav-item" data-route="chapter" data-chapter="ch10" type="button">
+          <span class="nav-num">10</span>
+          <span>区域成矿研究</span>
+          <span class="nav-item-meta hot-meta">★4+2</span>
+        </button>
+        <button class="nav-item" data-route="chapter" data-chapter="ch11" type="button">
+          <span class="nav-num">11</span>
+          <span>综合研究与评价</span>
+          <span class="nav-item-meta">2学时</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="mastery-mini">
+          <div class="mastery-mini-row">
+            <span>考点掌握进度</span>
+            <strong id="sidebarMasteryText">0 / 0 (0%)</strong>
+          </div>
+          <div class="progress-bar-track">
+            <div class="progress-bar-value" id="sidebarMasteryFill" style="width:0%"></div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- 右侧主工作区 -->
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn" id="toggleSidebarBtn" type="button" aria-label="展开或收起菜单" title="菜单">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <div class="breadcrumb" id="topbarBreadcrumb">
+            <span>矿床学</span>
+            <span class="bc-sep">/</span>
+            <strong>备考方向总览</strong>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <button class="icon-btn" id="topbarSearchBtn" type="button" title="全局检索 (Ctrl+K)">
+            <span>🔍</span>
+            <span class="btn-label-desktop">搜索</span>
+          </button>
+          <button class="icon-btn" id="themeToggleBtn" type="button" title="切换浅色/深色护眼模式">
+            <span id="themeIcon">🌙</span>
+            <span class="btn-label-desktop" id="themeLabel">深色</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="content-wrap" id="mainContent" tabindex="-1">
+        <!-- 动态渲染 -->
+      </main>
+    </div>
+  </div>
+
+  <!-- 移动端底部快捷栏 -->
+  <nav class="mobile-bottom-nav" id="mobileBottomNav" aria-label="底部快捷导航">
+    <button type="button" class="mb-btn active" data-route="overview">
+      <span class="mb-ico">◎</span><span>总览</span>
+    </button>
+    <button type="button" class="mb-btn" data-route="chapter" data-chapter="ch6">
+      <span class="mb-ico">📖</span><span>章节</span>
+    </button>
+    <button type="button" class="mb-btn" data-route="topics">
+      <span class="mb-ico">▤</span><span>大表</span>
+    </button>
+    <button type="button" class="mb-btn" data-route="flashcards">
+      <span class="mb-ico">◫</span><span>翻卡</span>
+    </button>
+    <button type="button" class="mb-btn" data-route="mock-exam">
+      <span class="mb-ico">✎</span><span>模考</span>
+    </button>
+  </nav>
+
+  <!-- 全局搜索弹窗 -->
+  <div class="modal-backdrop" id="searchModalBackdrop" role="dialog" aria-modal="true" aria-label="全局检索">
+    <div class="search-modal">
+      <div class="search-input-row">
+        <span style="color:var(--text-muted)">🔍</span>
+        <input type="text" id="globalSearchInput" placeholder="输入关键词：五层楼、矽卡岩、BIF、歧化、汤中立、金川、受变质..." autocomplete="off" />
+        <button class="icon-btn btn-xs" id="closeSearchBtn" type="button">ESC</button>
+      </div>
+      <div class="search-results" id="globalSearchResults"></div>
+    </div>
+  </div>
+
+  <!-- 图示灯箱放大弹窗 -->
+  <div class="modal-backdrop" id="lightboxBackdrop" role="dialog" aria-modal="true" aria-label="图示放大查看">
+    <div class="lightbox-modal">
+      <div class="lightbox-head">
+        <div>
+          <strong id="lightboxTitle"></strong>
+          <div id="lightboxSource" class="lightbox-src"></div>
+        </div>
+        <button class="icon-btn" id="closeLightboxBtn" type="button">✕ 关闭</button>
+      </div>
+      <div id="lightboxBody" class="lightbox-body"></div>
+      <div id="lightboxCaption" class="lightbox-caption"></div>
+    </div>
+  </div>
+
+  <!-- 本地静态数据脚本（非 module，支持 file:// 双击离线运行与 GitHub Pages） -->
+  <script src="js/data-overview.js"></script>
+  <script src="js/data-diagrams.js"></script>
+  <script src="js/data-chapters.js"></script>
+  <script src="js/data-topics.js"></script>
+  <script src="js/data-flashcards.js"></script>
+  <script src="js/data-exams.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
